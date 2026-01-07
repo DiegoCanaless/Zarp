@@ -57,7 +57,6 @@ const Empleados = () => {
                 }
             );
             const data: EmpleadoResponseDTO[] = await res.json();
-            console.log("Empleados:", data);
             const soloEmpleados = data.filter(emp => emp.rol === "EMPLEADO");
 
             setEmpleados(soloEmpleados);

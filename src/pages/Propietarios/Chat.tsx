@@ -38,7 +38,6 @@ const Chat = () => {
 
         setConversacion(data)
         setCargando(false)
-        console.log(data)
 
 
       } catch (err) {
@@ -104,12 +103,10 @@ const Chat = () => {
     })
 
     cliente.onConnect = () => {
-      console.log("STOMP CONECTADO")
 
       cliente.subscribe(`/topic/conversaciones/update/${usuario.id}`, (message) => {
         try {
           const payload = JSON.parse(message.body);
-          console.log("Mensaje WS recibido: ", payload)
 
           if (payload && payload.id && conversacion && payload.id === conversacion.id) {
             setConversacion(prev => {
@@ -133,7 +130,6 @@ const Chat = () => {
     }
 
     cliente.onDisconnect = () => {
-      console.log("STOMP desconectado");
     }
 
     cliente.activate()

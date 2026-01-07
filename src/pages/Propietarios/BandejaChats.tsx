@@ -87,14 +87,12 @@ const BandejaChats = () => {
         let conectadoLocal = false;
 
         cliente.onConnect = () => {
-            console.log("STOMP CONECTADO");
             conectadoLocal = true;
 
             try {
                 subsSave = cliente.subscribe(`/topic/conversaciones/save/${user.id}`, (message: IMessage) => {
                     try {
                         const payload = JSON.parse(message.body) as ConversacionResponseDTO;
-                        console.log("WS save recibido:", payload);
                         if (!payload?.id) return;
 
                         setConversaciones(prev => {
@@ -120,7 +118,6 @@ const BandejaChats = () => {
                 subsUpdate = cliente.subscribe(`/topic/conversaciones/update/${user.id}`, (message: IMessage) => {
                     try {
                         const payload = JSON.parse(message.body) as ConversacionResponseDTO;
-                        console.log("WS update recibido:", payload);
                         if (!payload?.id) return;
 
                         setConversaciones(prev => {
@@ -148,7 +145,6 @@ const BandejaChats = () => {
         };
 
         cliente.onDisconnect = () => {
-            console.log("STOMP desconectado");
             conectadoLocal = false;
         };
 

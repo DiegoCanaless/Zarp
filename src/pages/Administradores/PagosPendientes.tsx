@@ -85,8 +85,6 @@ const PagosPendientes = () => {
             cliente.onConnect = () => {
                 if (isCleaningUp) return;
 
-                console.log("Stomp conectado");
-
                 // SUBSCRIBE - SAVE
                 try {
                     subsSave = cliente!.subscribe("/topic/pagosPendientes/save", (message: IMessage) => {
@@ -144,7 +142,6 @@ const PagosPendientes = () => {
             };
 
             cliente.onDisconnect = () => {
-                console.log("Stomp desconectado");
             };
 
             cliente.activate();
@@ -233,7 +230,6 @@ const PagosPendientes = () => {
             }
 
             const actualizado: PagoPendienteResponseDTO = await res.json();
-            console.log('Pago iniciado:', actualizado);
 
             // Actualizar lista local: reemplazar o agregar
             setPagos(prev => prev.map(p => p.id === actualizado.id ? actualizado : p));

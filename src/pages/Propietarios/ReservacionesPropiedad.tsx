@@ -33,8 +33,6 @@ const ReservacionesPropiedad = () => {
                 const data: ReservaResponseDTO[] = await response.json()
                 setReservas(data);
 
-                console.log(data)
-
             } catch (e: any) {
                 const msg = e?.message?.includes("Failed to fetch")
                     ? "No se pudo conectar con el servidor (¿CORS o back caído?)."

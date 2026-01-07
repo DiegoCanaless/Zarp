@@ -45,8 +45,6 @@ const UserVerificiacion = () => {
         clienteId: usuario.id, // asegurate que sea número, no string
       };
 
-      console.log("Voy a enviar:", verificacion);
-
       const response = await fetch(`${import.meta.env.VITE_APIBASE}/api/verificacionClientes/save`, {
         method: 'POST',
         headers: {

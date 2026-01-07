@@ -144,7 +144,6 @@ const ReservarPropiedad = () => {
             reconnectDelay: 5000,
 
             onConnect: () => {
-                console.log("Conectado al servidor")
 
                 cliente.subscribe("/topic/reservas/save", (message) => {
                     try {
@@ -169,7 +168,6 @@ const ReservarPropiedad = () => {
             },
 
             onDisconnect: () => {
-                console.log("Desconectado del servidor")
             },
 
             onStompError: (frame) => {

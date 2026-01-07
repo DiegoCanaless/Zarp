@@ -96,7 +96,6 @@ const TransaccionFinal = () => {
             }
 
             const actualizado = await res.json()
-            console.log('Respuesta cambiarEstado:', actualizado)
 
             toast.success("Transferencia completada", { duration: 2500 })
             setTimeout(() => navigate('/PagosPendientes'), 1000)

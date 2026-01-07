@@ -44,10 +44,8 @@ const DocumentosVerificacion = () => {
       reconnectDelay: 5000,
 
       onConnect: () => {
-        console.log("Conectado al servidor")
 
         cliente.subscribe("/topic/verificacionClientes/save", (message) => {
-          console.log("Nueva verificacion creada")
           const nuevaVerificacion = JSON.parse(message.body);
           setVerificaciones(prev => [...prev, nuevaVerificacion])
         })
@@ -55,7 +53,6 @@ const DocumentosVerificacion = () => {
       },
 
       onDisconnect: () => {
-        console.log("Desconectado del servidor")
       },
 
       onStompError: (frame) => {
