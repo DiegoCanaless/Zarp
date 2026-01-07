@@ -5,6 +5,10 @@ import AppRoutes from "./routes/AppRoutes"
 import "./index.css"
 import { store }from './app/store';
 import { Provider } from 'react-redux'
+import { injectSpeedInsights } from '@vercel/speed-insights';
+
+// Initialize Vercel Speed Insights
+injectSpeedInsights();
 
 const root = document.getElementById("root")!; 
 
