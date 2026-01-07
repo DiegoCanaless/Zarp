@@ -95,7 +95,6 @@ const TransaccionFinal = () => {
                 throw new Error(`HTTP ${res.status} ${text ?? ''}`)
             }
 
-            const actualizado = await res.json()
 
             toast.success("Transferencia completada", { duration: 2500 })
             setTimeout(() => navigate('/PagosPendientes'), 1000)
